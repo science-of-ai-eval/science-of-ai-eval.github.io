@@ -1,0 +1,6 @@
+# Site settings. Most people never need to change this file.
+markdown: kramdown
+kramdown:
+  auto_ids: true
+exclude:
+  - README.md
