@@ -38,7 +38,7 @@ This symposium aims to catalyze the development of AI evaluation as a coherent, 
 
 ## Call for Papers
 
-### Submission Requirements (TBD)
+### Submission Requirements
 
 Prospective participants are invited to submit short position statements (1–2 pages) describing their perspectives on the scientific challenges of AI evaluation, emerging methodological opportunities, or relevant ongoing research. Submissions may include references to relevant publications. Selected contributions will be presented during the poster session and will help inform the symposium discussions.
 
