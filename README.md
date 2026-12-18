@@ -1,6 +1,7 @@
 # Building the Science of AI Evaluation
 
 Website for **Building the Science of AI Evaluation: An Interdisciplinary Visioning Symposium** (Spring Symposium Series, March 22–24, 2027, Santa Clara University).
+The site is adapted from the Embodied AI Meta-alignment Workshop website: https://embodied-meta-alignment.pages.dev/
 
 **Live site:** https://science-of-ai-eval.github.io/
 
