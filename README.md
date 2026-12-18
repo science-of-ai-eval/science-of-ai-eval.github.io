@@ -1,11 +1,11 @@
 # Building the Science of AI Evaluation
 
 Website for **Building the Science of AI Evaluation: An Interdisciplinary Visioning Symposium** (Spring Symposium Series, March 22–24, 2027, Santa Clara University).
-The site is adapted from the Embodied AI Meta-alignment Workshop website: https://embodied-meta-alignment.pages.dev/
+
 
 **Live site:** https://science-of-ai-eval.github.io/
 
-The site is a single page. All of its text lives in the `content/` folder as plain Markdown (`.md`) and YAML (`.yaml`) files. Every time a change is committed to `main`, GitHub automatically rebuilds the page and publishes it; there is no HTML to edit.
+The site is a single page. All of its text lives in the `content/` folder as plain Markdown (`.md`) and YAML (`.yaml`) files. Every time a change is committed to `main`, GitHub automatically rebuilds the page and publishes it; there is no HTML to edit. This site is adapted from the [Embodied AI Meta-alignment Workshop website.](https://embodied-meta-alignment.pages.dev/)
 
 ## Updating the site
 
