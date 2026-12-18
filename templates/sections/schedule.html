@@ -1,0 +1,44 @@
+{{define "section-schedule"}}
+<section id="schedule" class="section">
+  <div class="container">
+    <div class="section-title">
+      <span class="eyebrow">Program</span>
+      <h2>Schedule</h2>
+      {{if .Schedule}}<p>Tentative; all times local to the venue.</p>{{end}}
+    </div>
+    {{if .Schedule}}
+    {{$multi := gt (len .Schedule) 1}}
+    {{if $multi}}
+    <ul class="nav nav-pills schedule-tabs justify-content-center" role="tablist">
+      {{range $i, $b := .Schedule}}
+      <li class="nav-item" role="presentation">
+        <button class="nav-link{{if eq $i 0}} active{{end}}" id="tab-{{slug .Name}}" data-bs-toggle="pill" data-bs-target="#block-{{slug .Name}}" type="button" role="tab" aria-controls="block-{{slug .Name}}" aria-selected="{{if eq $i 0}}true{{else}}false{{end}}">{{.Name}}</button>
+      </li>
+      {{end}}
+    </ul>
+    {{end}}
+    <div class="tab-content">
+      {{range $i, $b := .Schedule}}
+      <div class="tab-pane fade{{if eq $i 0}} show active{{end}}" id="block-{{slug .Name}}" role="tabpanel" {{if $multi}}aria-labelledby="tab-{{slug .Name}}"{{end}}>
+        <div class="schedule-list">
+          {{range .Sessions}}
+          <div class="schedule-item kind-{{.Kind}}">
+            <div class="schedule-time">{{.Time}}{{with .End}}<span>–{{.}}</span>{{end}}</div>
+            <div class="schedule-main">
+              <span class="kind-badge">{{.Kind}}</span>
+              <h3>{{.Title}}</h3>
+              {{with .Speaker}}<p class="schedule-speaker"><i class="bi bi-person"></i> {{.}}</p>{{end}}
+              {{with .Note}}<p class="schedule-note">{{.}}</p>{{end}}
+            </div>
+          </div>
+          {{end}}
+        </div>
+      </div>
+      {{end}}
+    </div>
+    {{else}}
+    <div class="empty-state"><i class="bi bi-calendar3"></i><p>To be announced</p></div>
+    {{end}}
+  </div>
+</section>
+{{end}}

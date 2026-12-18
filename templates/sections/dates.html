@@ -1,0 +1,26 @@
+{{/* Important Dates render beside the Call for Papers (see cfp.html), so
+     they have no entry of their own in site.yaml. */}}
+{{define "dates-panel"}}
+<div id="dates" class="side-card dates-panel">
+  <div class="section-title text-start">
+    <span class="eyebrow">Timeline</span>
+    <h2>Important Dates</h2>
+    <p>All deadlines are 23:59 <abbr title="Anywhere on Earth (UTC−12)">AoE</abbr>.</p>
+  </div>
+  <ol class="timeline">
+    {{range $i, $d := .Dates}}
+    <li class="timeline-item{{if isPast .At}} is-past{{end}}{{if .Event}} is-event{{end}}{{if and $.Next (eq .Label $.Next.Label)}} is-next{{end}}" {{if .Known}}data-deadline="{{isoTime .At}}"{{end}}>
+      <div class="timeline-dot"></div>
+      <div class="timeline-card">
+        <div class="timeline-date">
+          {{if .Display}}{{.Display}}{{else if .Known}}{{fmtDate .At}}{{else}}TBD{{end}}
+          {{if not .OriginalAt.IsZero}}<s class="ms-2">{{fmtDate .OriginalAt}}</s>{{end}}
+        </div>
+        <div class="timeline-label">{{.Label}}</div>
+        {{with .Note}}<div class="timeline-note">{{.}}</div>{{end}}
+      </div>
+    </li>
+    {{end}}
+  </ol>
+</div>
+{{end}}

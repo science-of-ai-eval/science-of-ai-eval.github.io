@@ -1,0 +1,19 @@
+# Deadlines are 23:59 AoE unless `time` is given. Use "TBD" for unknown dates.
+# To extend a deadline, move the old date to `original` (it is shown struck through).
+# `display` replaces the shown date with free text.
+# `event: true` marks the symposium itself (not a deadline).
+- label: "Paper submission"
+  date: "2027-02-05"
+- label: "Notification"
+  date: "2027-02-12"
+- label: "Travel grant application"
+  date: "2027-02-16"
+- label: "Travel grant notification"
+  date: "2027-02-23"
+- label: "Camera ready submission"
+  date: "2027-02-26"
+- label: "Symposium"
+  date: "2027-03-22"
+  display: "March 22–24, 2027"
+  event: true
+  note: "Santa Clara University"

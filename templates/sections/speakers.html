@@ -1,0 +1,65 @@
+{{define "section-speakers"}}
+<section id="speakers" class="section">
+  <div class="container">
+    <div class="section-title">
+      <span class="eyebrow">Speakers</span>
+      <h2>Keynote Speakers</h2>
+    </div>
+    {{with .SpeakersIntro}}<div class="prose prose-center mb-5">{{md .}}</div>{{end}}
+    {{if .Speakers}}
+    <div class="row g-4 justify-content-center">
+      {{range $i, $p := .Speakers}}
+      <div class="col-sm-6 col-lg-4 col-xl-3">
+        <article class="speaker-card">
+          {{/* The photo opens a pop-up only when there is a talk, abstract or bio to show. */}}
+          {{if or .Talk .Abstract .Bio}}
+          <button type="button" class="speaker-photo" data-bs-toggle="modal" data-bs-target="#speaker-{{slug .Name}}" aria-label="About {{.Name}}">
+            {{if .Photo}}<img src="{{.Photo}}" alt="{{.Name}}" loading="lazy">{{else}}<span class="avatar-initials">{{initials .Name}}</span>{{end}}
+            {{if not .IsConfirmed}}<span class="badge-tbc">To be confirmed</span>{{end}}
+            <span class="speaker-more"><i class="bi bi-plus-lg"></i></span>
+          </button>
+          {{else}}
+          <div class="speaker-photo is-static">
+            {{if .Photo}}<img src="{{.Photo}}" alt="{{.Name}}" loading="lazy">{{else}}<span class="avatar-initials">{{initials .Name}}</span>{{end}}
+            {{if not .IsConfirmed}}<span class="badge-tbc">To be confirmed</span>{{end}}
+          </div>
+          {{end}}
+          <div class="speaker-body">
+            <h3>{{if .URL}}<a href="{{.URL}}" target="_blank" rel="noopener">{{.Name}}</a>{{else}}{{.Name}}{{end}}</h3>
+            <p class="speaker-aff">{{.Affiliation}}</p>
+            {{with .Talk}}<p class="speaker-talk">“{{.}}”</p>{{end}}
+            {{with .Links}}<div class="speaker-links">{{range .}}<a href="{{.URL}}" target="_blank" rel="noopener" aria-label="{{.Icon}}"><i class="bi bi-{{.Icon}}"></i></a>{{end}}</div>{{end}}
+          </div>
+        </article>
+      </div>
+      {{end}}
+    </div>
+    {{else}}
+    <div class="empty-state"><i class="bi bi-mic"></i><p>To be announced</p></div>
+    {{end}}
+  </div>
+  {{range .Speakers}}{{if or .Talk .Abstract .Bio}}
+  <div class="modal fade" id="speaker-{{slug .Name}}" tabindex="-1" aria-labelledby="speaker-{{slug .Name}}-title" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-lg modal-fullscreen-sm-down">
+      <div class="modal-content">
+        <div class="modal-header">
+          <div class="d-flex align-items-center gap-3">
+            <div class="modal-avatar">{{if .Photo}}<img src="{{.Photo}}" alt="">{{else}}{{initials .Name}}{{end}}</div>
+            <div>
+              <h3 class="modal-title h5 mb-0" id="speaker-{{slug .Name}}-title">{{.Name}}</h3>
+              <div class="text-muted small">{{.Affiliation}}</div>
+            </div>
+          </div>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body prose">
+          {{with .Talk}}<h4 class="h6 text-uppercase text-muted">Talk</h4><p class="fw-semibold">{{.}}</p>{{end}}
+          {{with .Abstract}}<h4 class="h6 text-uppercase text-muted">Abstract</h4>{{md .}}{{end}}
+          {{with .Bio}}<h4 class="h6 text-uppercase text-muted">Bio</h4>{{md .}}{{end}}
+        </div>
+      </div>
+    </div>
+  </div>
+  {{end}}{{end}}
+</section>
+{{end}}

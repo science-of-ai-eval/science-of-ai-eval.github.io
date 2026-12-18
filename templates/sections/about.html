@@ -1,0 +1,21 @@
+{{define "section-about"}}
+<section id="about" class="section">
+  <div class="container">
+    <div class="row gy-5 align-items-center">
+      <div class="col-lg-7">
+        <div class="section-title text-start">
+          <span class="eyebrow">About</span>
+          <h2>{{with .Site.AboutHeading}}{{.}}{{else}}About the Symposium{{end}}</h2>
+        </div>
+        <div class="prose">{{md .About}}</div>
+      </div>
+      <div class="col-lg-5">
+        <div class="about-facts">
+          <div class="fact"><i class="bi bi-calendar-event"></i><div><small>When</small><strong>{{.Site.Date}}</strong></div></div>
+          <div class="fact"><i class="bi bi-geo-alt"></i><div><small>Where</small><strong>{{.Site.Venue}}{{with .Site.Room}} &middot; {{.}}{{end}}</strong></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+{{end}}

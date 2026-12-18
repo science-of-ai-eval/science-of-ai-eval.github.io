@@ -1,52 +1,64 @@
 # Building the Science of AI Evaluation
 
-Website for **Building the Science of AI Evaluation: An Interdisciplinary Visioning Symposium**, a Spring Symposium on developing AI evaluation as a coherent, hypothesis-driven, predictive scientific field.
+Website for **Building the Science of AI Evaluation: An Interdisciplinary Visioning Symposium** (Spring Symposium Series, March 22–24, 2027, Santa Clara University).
 
 **Live site:** https://science-of-ai-eval.github.io/
 
-## About the symposium
-
-The symposium brings together researchers from AI, machine learning, statistics, causal inference, cognitive and social science, decision theory, and other disciplines to examine the scientific foundations of AI evaluation, identify emerging best practices, and formulate an interdisciplinary research agenda. A principal outcome will be a publicly available vision report.
-
-## Repository contents
-
-| File | Purpose | Edit it? |
-|------|---------|----------|
-| `index.md` | All of the site's text, in Markdown | **Yes** — this is the file to edit |
-| `_layouts/default.html` | Page design: menu, header, colors, cards | Rarely |
-| `_config.yml` | Build settings | No |
-| `README.md` | This file (not shown on the site) | As needed |
-
-GitHub Pages builds the site from `index.md` automatically; there is no HTML to edit.
+The site is a single page. All of its text lives in the `content/` folder as plain Markdown (`.md`) and YAML (`.yaml`) files. Every time a change is committed to `main`, GitHub automatically rebuilds the page and publishes it; there is no HTML to edit.
 
 ## Updating the site
 
-1. Open `index.md` on GitHub and click the pencil icon (**Edit this file**).
-2. Make your changes (see the formatting guide below). The **Preview** tab shows roughly how the text will look.
-3. Click **Commit changes**. The live site updates within a few minutes.
-4. To confirm, open the **Actions** tab: the newest "pages build and deployment" run should have a green check. If you commit several times in a row, earlier runs may show as *cancelled*; that is normal, only the newest run matters.
+1. Open the file you want to change in `content/` (see the table below) and click the pencil icon (**Edit this file**).
+2. Make your changes and click **Commit changes**.
+3. Open the **Actions** tab. The newest "Build & deploy" run should show a green check within a minute or two, and the live site updates right after. If you commit several times in a row, earlier runs may show as *cancelled*; that is normal, only the newest run matters.
 
-### Formatting guide
+If a run fails (red ✗), click it to see the error. The message names the file and line, usually a typo in a `.yaml` file (see "YAML tips" below). The live site keeps showing the previous version until the problem is fixed.
 
-- **Title, dates and venue** are in the block at the very top of `index.md`, between the two `---` lines. Edit the text after each colon, for example `dates: March 22–24, 2027`.
-- **Section headings** start with `##` (e.g. `## Program`). Keep these as they are: the menu links at the top of the page point to *Call for Papers*, *Speakers* and *Program*.
-- **Subheadings** start with `###` (e.g. `### Important Dates`).
-- **Placeholder boxes** are lines starting with `>`, for example `> Program – TBD`. Replace the whole line with real content when it's ready.
-- **Speakers and organizers** are one bullet per person and show up as cards:
-  ```
-  - **Name** *Role (optional)* Institution
-  ```
-  To add speakers, replace the placeholder line under `## Speakers` with bullets in this format.
-- **Links:** `[Submission site](https://example.org)`
-- **Tables** (such as Important Dates) use `|` between columns; edit the text between the bars and keep the bars in place.
+## Which file controls what
 
-### If something goes wrong
+| File | What it controls |
+| --- | --- |
+| `site.yaml` | Title, tagline, date, venue, contact email, submission link and button text, and the **menu labels and section order** |
+| `about.md` | About section |
+| `cfp.md` | Call for Participation: opening text and Topics of Interest intro |
+| `cfp.yaml` | Topic cards under Topics of Interest |
+| `cfp_details.md` | Format of Symposium, Submission Requirements, selection criteria, submission site, contact |
+| `dates.yaml` | Important Dates panel and the countdown at the top of the page |
+| `submission.md` | Submission Instructions panel (beside the CFP) |
+| `speakers.md`, `speakers.yaml` | Keynote Speakers: intro text, and the speaker cards |
+| `support.md` | Travel Grants section |
+| `schedule.yaml` | Program / schedule |
+| `organizers.yaml` | Organizing Committee cards |
+| `papers.yaml` | Contributions / Accepted Papers |
 
-- **Page didn't change:** wait a few minutes, then hard-refresh (Ctrl+Shift+R, or Cmd+Shift+R on a Mac).
-- **Newest build failed:** open the failed run in the **Actions** tab to see the error, or click **Re-run all jobs**. A common cause is a broken top block, such as a missing `---` line or a missing colon.
-- **Undo a change:** open `index.md` → **History**, find the earlier version, and copy its text back in.
-- Do not add an `index.html` file to the repository; it would replace the Markdown page.
+Sections whose list is empty (`[]`) show "To be announced". Each `.yaml` file starts with comments (lines beginning with `#`) that explain its fields and include an example.
 
-## Access
+### Common edits
 
-To edit, you need a GitHub account with access to this repository. Ask an organization owner to invite you via the organization's **People → Invite member**.
+- **Add a speaker:** in `speakers.yaml`, replace `[]` with entries like the example in the file. To add a photo, upload it to `static/img/speakers/` and set `photo: "img/speakers/<file name>"`. Without a photo, the person's initials are shown.
+- **Add an organizer photo:** upload it to `static/img/organizers/` and add `photo: "img/organizers/<file name>"` under that person in `organizers.yaml`.
+- **Extend a deadline:** in `dates.yaml`, change `date:` to the new date and put the old one in `original:`; it will be shown struck through.
+- **Post the schedule or accepted papers:** replace `[]` in `schedule.yaml` or `papers.yaml`, following the example in the file.
+- **Rename or reorder menu items:** edit the `sections:` list in `site.yaml`.
+
+### YAML tips
+
+- Indentation matters: use spaces (never tabs), and line up fields under the same person or date.
+- Put text in double quotes, especially if it contains a colon (`:`).
+- Dates are written `YYYY-MM-DD`. Deadlines are 23:59 AoE.
+- Misspelled field names are rejected, so a typo makes the build fail instead of silently disappearing.
+
+## For maintainers
+
+The page is generated by a small Go program (`cmd/site`) that renders `content/` through the templates in `templates/` into `public/`. Styling is in `static/css/main.css`; Bootstrap 5 and Bootstrap Icons load from a CDN.
+
+```bash
+go run ./cmd/site serve   # preview at http://localhost:8080, reloads on save
+go run ./cmd/site build   # writes ./public
+```
+
+To add a new section, create `templates/sections/<id>.html` containing `{{define "section-<id>"}}…{{end}}` and add `{ id: <id>, label: … }` to `sections:` in `content/site.yaml`.
+
+**Deployment:** `.github/workflows/deploy.yml` builds and deploys on every push to `main`. One-time setup: **Settings → Pages → Build and deployment → Source: GitHub Actions**.
+
+Adapted from the [Embodied Meta-Alignment workshop](https://embodied-meta-alignment.pages.dev) site template.

@@ -1,0 +1,7 @@
+# Program. Leave as `[]` until the schedule is set; the page then shows "To be announced".
+# Sessions are grouped into tabs by `block` (in order of first appearance), e.g. one tab per day.
+# kind: opening | talk | contributed | panel | poster | break
+[]
+# Example:
+#- { block: "Day 1 (Mar 22)", time: "09:00", end: "09:15", kind: opening, title: "Welcome and framing" }
+#- { block: "Day 1 (Mar 22)", time: "09:15", end: "10:00", kind: talk, title: "Keynote", speaker: "Speaker name" }

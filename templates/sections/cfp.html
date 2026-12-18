@@ -1,0 +1,28 @@
+{{define "section-cfp"}}
+<section id="cfp" class="section section-alt">
+  <div class="container">
+    <div class="row gx-lg-5 gy-5">
+      <div class="col-lg-8">
+        <div class="section-title text-start">
+          <span class="eyebrow">CFP</span>
+          <h2>Call for Participation</h2>
+        </div>
+        <div class="prose">{{md .CFPIntro}}</div>
+        <div class="topic-cards">
+          {{range .CFP.Topics}}{{if .Title}}
+          <div class="topic-card">
+            <h3>{{.Title}}</h3>
+            {{with .Text}}<p>{{.}}</p>{{end}}
+          </div>
+          {{end}}{{end}}
+        </div>
+        {{with .CFPDetails}}<div class="prose mt-4">{{md .}}</div>{{end}}
+      </div>
+      <div class="col-lg-4">
+        {{template "dates-panel" .}}
+        {{template "submission-panel" .}}
+      </div>
+    </div>
+  </div>
+</section>
+{{end}}

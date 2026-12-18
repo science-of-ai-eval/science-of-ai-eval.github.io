@@ -1,0 +1,14 @@
+# Keynote speakers. Leave as `[]` until speakers are confirmed;
+# the page then shows "To be announced".
+# `photo` is a path under static/ (e.g. img/speakers/jane_doe.jpg); without one,
+# an initials avatar is shown. `bio` and `abstract` are Markdown and appear in a pop-up.
+# Set `confirmed: false` to show a "To be confirmed" badge.
+[]
+# Example (remove the [] above and the # at the start of each line):
+#- name: "Jane Doe"
+#  affiliation: "Example University"
+#  url: "https://example.org"
+#  photo: "img/speakers/jane_doe.jpg"
+#  talk: "Talk title"
+#  abstract: ""
+#  bio: ""

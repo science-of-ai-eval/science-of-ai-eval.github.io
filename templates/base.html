@@ -1,0 +1,126 @@
+{{/* Page shell. All URLs are relative so the same build works at a domain
+     root (pages.dev) and under a GitHub project subpath (/repo/). */}}
+
+{{define "head"}}
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="{{.Site.Description}}">
+<meta name="theme-color" content="#133190">
+<meta property="og:title" content="{{.Site.Title}}">
+<meta property="og:description" content="{{.Site.Description}}">
+<meta property="og:type" content="website">
+{{with .Site.CanonicalURL}}<link rel="canonical" href="{{.}}"><meta property="og:url" content="{{.}}">{{end}}
+<link rel="icon" href="{{$.BasePath}}{{asset "img/favicon.svg"}}" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&family=Roboto:ital,wght@0,300;0,400;0,500;0,700;1,400&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css" integrity="sha384-CK2SzKma4jA5H/MXDUU7i1TqZlCFaD4T01vtyDFvPlD97JQyS+IsSh1nI2EFbpyk" crossorigin="anonymous">
+<link rel="stylesheet" href="{{$.BasePath}}{{asset "css/main.css"}}">
+{{end}}
+
+{{define "header"}}
+<header id="header" class="site-header">
+  <nav class="navbar navbar-expand-xl" aria-label="Main">
+    <div class="container">
+      <a class="navbar-brand" href="{{.BasePath}}#hero">
+        <span>{{.Site.ShortTitle}}</span>
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="offcanvas" data-bs-target="#nav-offcanvas" aria-controls="nav-offcanvas" aria-label="Open menu">
+        <i class="bi bi-list"></i>
+      </button>
+      <div class="offcanvas offcanvas-end" tabindex="-1" id="nav-offcanvas" aria-labelledby="nav-offcanvas-label">
+        <div class="offcanvas-header">
+          <span class="offcanvas-title" id="nav-offcanvas-label">{{.Site.ShortTitle}}</span>
+          <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+        </div>
+        <div class="offcanvas-body">
+          <ul class="navbar-nav ms-auto" id="navmenu">
+            {{range .Site.Sections}}{{if .InNav}}
+            <li class="nav-item"><a class="nav-link" href="{{$.BasePath}}#{{.ID}}">{{.Label}}</a></li>
+            {{end}}{{end}}
+            {{range .Site.Pages}}
+            <li class="nav-item"><a class="nav-link" href="{{$.BasePath}}{{.URL}}">{{.Label}}</a></li>
+            {{end}}
+          </ul>
+        </div>
+      </div>
+    </div>
+  </nav>
+</header>
+{{end}}
+
+{{define "footer"}}
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-bottom">© {{.Year}} {{.Site.ShortTitle}} Organizing Committee</div>
+  </div>
+</footer>
+{{end}}
+
+{{define "scripts"}}
+<a href="{{.BasePath}}#hero" id="scroll-top" class="scroll-top" aria-label="Back to top"><i class="bi bi-arrow-up-short"></i></a>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+<script src="{{.BasePath}}{{asset "js/main.js"}}"></script>
+{{if .Dev}}
+<script>/* live reload (serve only) */(function(){var id={{.BuildID}};setInterval(function(){fetch("/__build",{cache:"no-store"}).then(function(r){return r.ok&&r.headers.get("X-Site-Build")?r.text():null}).then(function(v){if(v&&v!==id)location.reload()}).catch(function(){})},800)})();</script>
+{{end}}
+{{end}}
+
+{{define "index"}}<!doctype html>
+<html lang="en">
+<head>
+{{template "head" .}}
+<title>{{.Site.Title}}</title>
+</head>
+<body data-bs-spy="scroll" data-bs-target="#navmenu" data-bs-root-margin="0px 0px -40%" tabindex="0">
+{{template "header" .}}
+<main id="main">
+  {{template "section-hero" .}}
+  {{range .Site.Sections}}{{section .ID $}}{{end}}
+</main>
+{{template "footer" .}}
+{{template "scripts" .}}
+</body>
+</html>
+{{end}}
+
+{{/* 404 can be served at any depth, so it must not rely on relative
+     assets: styles are inline and the home link is computed at runtime. */}}
+{{define "404"}}<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Page not found | {{.Site.ShortTitle}}</title>
+<style>
+  body{margin:0;min-height:100vh;display:grid;place-items:center;text-align:center;padding:1rem;
+    font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:#fff;
+    background:radial-gradient(circle at 20% 20%,#2446c7,transparent 55%),#0b1a55}
+  .code{font-size:clamp(4rem,18vw,9rem);font-weight:800;margin:0;line-height:1;letter-spacing:-.04em}
+  p{opacity:.8;margin:.75rem 0 2rem}
+  a{display:inline-block;padding:.8rem 1.6rem;border-radius:999px;background:#00d1b2;color:#062a25;
+    font-weight:600;text-decoration:none}
+</style>
+</head>
+<body>
+<main>
+  <p class="code">404</p>
+  <p>This page doesn't exist on the {{.Site.ShortTitle}} site.</p>
+  <a id="home" href="/">Back to the symposium</a>
+</main>
+<script>
+  // Prefer canonical_url from site.yaml when it matches this host; otherwise
+  // guess: GitHub project pages live under /<repo>/, everything else at root.
+  (function () {
+    var canon = {{.Site.CanonicalURL}};
+    if (canon && canon.indexOf(location.host) !== -1) { document.getElementById("home").href = canon; return; }
+    var h = location.hostname, seg = location.pathname.split("/")[1];
+    if (/\.github\.io$/.test(h) && seg && h.split(".")[0] !== seg.toLowerCase()) {
+      document.getElementById("home").href = "/" + seg + "/";
+    }
+  })();
+</script>
+</body>
+</html>
+{{end}}

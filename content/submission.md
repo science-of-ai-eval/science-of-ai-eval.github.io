@@ -1,0 +1,5 @@
+- Papers must use the **[AAAI-27 author kit](https://aaai.org/authorkit25/)** and should **not** be anonymized.
+- Position/Vision paper (up to 2 pages; see [guidelines](#cfp)).
+- Relevant Background (up to 1 page; see [guidelines](#cfp)).
+- References do not count toward the page limit.
+- Accepted papers will be posted on this website and presented as a poster or contributed talk.

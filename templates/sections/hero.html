@@ -1,0 +1,31 @@
+{{define "section-hero"}}
+<section id="hero" class="hero">
+  <div class="container position-relative">
+    <div class="row align-items-center gy-5">
+      <div class="col-lg-7">
+        <p class="hero-kicker">{{.Site.Edition}}</p>
+        <h1 class="hero-title">{{.Site.Title}}</h1>
+        <p class="hero-tagline">{{.Site.Tagline}}</p>
+        <p class="hero-meta"><span><i class="bi bi-calendar-event"></i> {{.Site.Date}}</span><span><i class="bi bi-geo-alt"></i> {{.Site.Venue}}</span></p>
+      </div>
+      <div class="col-lg-5">
+        {{with .Next}}
+        <div class="countdown-card" data-countdown="{{isoTime .At}}">
+          <div class="countdown-label">{{.Label}} <span class="countdown-when">{{fmtDate .At}}{{if not .Event}}, 23:59 AoE{{end}}</span></div>
+          <div class="countdown">
+            <div><span data-unit="days">--</span><small>Days</small></div>
+            <div><span data-unit="hours">--</span><small>Hours</small></div>
+            <div><span data-unit="minutes">--</span><small>Min</small></div>
+            <div><span data-unit="seconds">--</span><small>Sec</small></div>
+          </div>
+        </div>
+        {{else}}
+        <div class="countdown-card">
+          <div class="countdown-label mb-0">See you at the symposium! <span class="countdown-when">{{$.Site.Date}}</span></div>
+        </div>
+        {{end}}
+      </div>
+    </div>
+  </div>
+</section>
+{{end}}

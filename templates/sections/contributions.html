@@ -1,0 +1,35 @@
+{{define "section-contributions"}}
+<section id="contributions" class="section">
+  <div class="container">
+    <div class="section-title">
+      <span class="eyebrow">Contributions</span>
+      <h2>Accepted Papers</h2>
+    </div>
+    {{if .Papers}}
+    <ol class="paper-list">
+      {{range .Papers}}
+      <li class="paper">
+        <div class="paper-head">
+          <h3>{{if .PDF}}<a href="{{.PDF}}" target="_blank" rel="noopener">{{.Title}}</a>{{else}}{{.Title}}{{end}}</h3>
+          <div class="paper-badges">
+            {{with .Award}}<span class="badge badge-award">{{.}}</span>{{end}}
+            {{with .Track}}<span class="badge badge-track">{{.}}</span>{{end}}
+          </div>
+        </div>
+        <p class="paper-authors">{{join .Authors ", "}}</p>
+        {{if or .OpenReview .Poster .Tags}}
+        <div class="paper-links">
+          {{with .OpenReview}}<a href="{{.}}" target="_blank" rel="noopener"><i class="bi bi-chat-square-text"></i> OpenReview</a>{{end}}
+          {{with .Poster}}<a href="{{.}}" target="_blank" rel="noopener"><i class="bi bi-easel"></i> Poster</a>{{end}}
+          {{range .Tags}}<span class="paper-tag">{{.}}</span>{{end}}
+        </div>
+        {{end}}
+      </li>
+      {{end}}
+    </ol>
+    {{else}}
+    <div class="empty-state"><i class="bi bi-journal-text"></i><p>To be announced</p></div>
+    {{end}}
+  </div>
+</section>
+{{end}}

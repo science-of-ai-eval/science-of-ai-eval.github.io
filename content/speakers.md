@@ -1,0 +1,1 @@
+The symposium will feature invited talks by leading researchers from AI, machine learning, statistics, causal inference, cognitive science, sociology, and related disciplines, bringing complementary perspectives to the scientific foundations of AI evaluation.

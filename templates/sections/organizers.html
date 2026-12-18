@@ -1,0 +1,24 @@
+{{define "section-organizers"}}
+<section id="organizers" class="section section-alt">
+  <div class="container">
+    <div class="section-title">
+      <span class="eyebrow">Organizers</span>
+      <h2>Organizing Committee</h2>
+    </div>
+    <div class="row g-4 justify-content-center">
+      {{range $i, $p := .Organizers}}
+      <div class="col-6 col-md-4 col-lg-3">
+        <div class="organizer">
+          <div class="organizer-photo">{{if .Photo}}<img src="{{.Photo}}" alt="{{.Name}}" loading="lazy">{{else}}<span class="avatar-initials">{{initials .Name}}</span>{{end}}</div>
+          <h3>{{.Name}}</h3>
+          {{with .Email}}<a class="organizer-email" href="mailto:{{.}}">{{emailBreak .}}</a>{{end}}
+          {{with .Role}}<span class="organizer-role">{{.}}</span>{{end}}
+          <p class="organizer-aff">{{.Affiliation}}</p>
+          {{with .URL}}<a class="organizer-web" href="{{.}}" target="_blank" rel="noopener" aria-label="{{$p.Name}}'s website"><i class="bi bi-globe"></i></a>{{end}}
+        </div>
+      </div>
+      {{end}}
+    </div>
+  </div>
+</section>
+{{end}}

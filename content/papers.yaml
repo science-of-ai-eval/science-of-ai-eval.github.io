@@ -1,0 +1,8 @@
+# Accepted papers, shown in the Contributions section.
+# Leave as `[]` until decisions are out; the page then shows "To be announced".
+[]
+# Example:
+#- title: "Paper title"
+#  authors: ["Author A", "Author B"]
+#  pdf: "https://..."
+#  track: "Poster"      # or "Contributed talk"

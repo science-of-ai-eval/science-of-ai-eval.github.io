@@ -1,0 +1,36 @@
+# Core symposium facts. Anything marked TBD is a placeholder to replace.
+title: "Building the Science of AI Evaluation"
+short_title: "Science of AI Evaluation Symposium"
+edition: "Spring Symposium Series"
+tagline: "An Interdisciplinary Visioning Symposium"
+about_heading: "About the Symposium"
+description: "An interdisciplinary symposium to articulate a vision and research roadmap for establishing AI evaluation as a rigorous, hypothesis-driven, and predictive scientific field."
+
+conference:
+  name: ""
+  full: ""
+  url: ""
+
+date: "March 22–24, 2027"
+venue: "Santa Clara University"
+room: ""            # e.g. "Room 201"; hidden when empty
+email: "science-of-ai-eval@groups.umass.edu"
+submit_url: "https://easychair.org/conferences/?conf=sss27"
+submit_label: "Submit via EasyChair"
+online_url: ""      # e.g. Zoom link; hidden when empty
+canonical_url: ""   # e.g. https://science-of-ai-eval.github.io/
+
+# Page sections, in order, and their menu labels.
+# `id` must match a templates/sections/<id>.html file.
+# Set `nav: false` to keep a section on the page but out of the menu.
+# Remove a line to hide the section entirely.
+sections:
+  - { id: about,         label: About }
+  - { id: cfp,           label: CFP }
+  - { id: speakers,      label: Speakers }
+  - { id: support,       label: Support }
+  - { id: schedule,      label: Program }
+  - { id: organizers,    label: Organizers }
+  - { id: contributions, label: Contributions }
+
+pages: []
