@@ -2,4 +2,4 @@ Participation is encouraged from researchers and practitioners across relevant d
 
 ### Topics of Interest
 
-The symposium seeks forward-looking perspectives on the scientific foundations of AI evaluation rather than reports on specific evaluation results. We welcome contributions that identify fundamental challenges and propose practical steps toward addressing them. Relevant areas of inquiry include:
+The symposium seeks forward-looking perspectives on the scientific foundations of AI evaluation rather than reports on specific evaluation results. We welcome contributions that identify fundamental challenges and propose practical steps toward addressing them. Relevant areas of inquiry include limitations of existing evaluation practices; measurement and experimental validity; causal and mechanistic explanations; prediction, generalization, and uncertainty; evaluation of agentic and multi-component systems; rare, emergent, and strategically concealed behaviors; human oversight and sociotechnical evaluation; evaluating evaluation methods; designing AI systems for evaluability; and scientific infrastructure, institutions, and research practices.
