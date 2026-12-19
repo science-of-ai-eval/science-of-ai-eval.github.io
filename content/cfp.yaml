@@ -1,13 +1,4 @@
 # Topic cards shown in the Call for Participation.
 # `text` is optional; a topic with an empty title is skipped.
-topics:
-  - { title: "Limitations of existing evaluation practices" }
-  - { title: "Measurement and experimental validity" }
-  - { title: "Causal and mechanistic explanations" }
-  - { title: "Prediction, generalization, and uncertainty" }
-  - { title: "Evaluation of agentic and multi-component systems" }
-  - { title: "Rare, emergent, and strategically concealed behaviors" }
-  - { title: "Human oversight and sociotechnical evaluation" }
-  - { title: "Evaluating evaluation methods" }
-  - { title: "Designing AI systems for evaluability" }
-  - { title: "Scientific infrastructure, institutions, and research practices" }
+topics: []
+  
