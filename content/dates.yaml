@@ -4,7 +4,7 @@
 # `event: true` marks the symposium itself (not a deadline).
 - label: "Paper submission"
   date: "2027-02-05"
-- label: "Notification"
+- label: "Paper decision notification"
   date: "2027-02-12"
 - label: "Travel grant application"
   date: "2027-02-19"
