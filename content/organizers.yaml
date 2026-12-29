@@ -1,18 +1,22 @@
 # Organizing committee. `photo` is a path under static/ (e.g. img/organizers/jane_doe.jpg);
 # without one, an initials avatar is shown. `email` and `url` are optional.
 - name: "David Jensen"
-  role: "Co-Chair"
+  url: https://groups.cs.umass.edu/jensen/
   affiliation: "UMass Amherst"
 - name: "Shlomo Zilberstein"
-  role: "Co-Chair"
+  url:  https://groups.cs.umass.edu/shlomo/
   affiliation: "UMass Amherst"
 - name: "Nitay Alon"
   affiliation: "MIT"
 - name: "Kate Avery"
+  url: linkedin.com/in/katherine-avery-0961a2128
   affiliation: "UMass Amherst"
 - name: "David Andrew Peterson"
+  url: https://www.cla.purdue.edu/directory/profiles/david-peterson.html
   affiliation: "Purdue University"
 - name: "Purva Pruthi"
+  ur: https://purvapruthi.github.io/
   affiliation: "UMass Amherst"
 - name: "Naomi Saphra"
+  url: https://nsaphra.net/
   affiliation: "Boston University"
