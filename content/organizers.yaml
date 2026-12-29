@@ -2,11 +2,13 @@
 # without one, an initials avatar is shown. `email` and `url` are optional.
 - name: "David Jensen"
   url: "https://groups.cs.umass.edu/jensen/"
+  role: "Co-Chair"
   affiliation: "UMass Amherst"
   photo: "img/organizers/david_jensen.jpg"
 - name: "Shlomo Zilberstein"
   url:  "https://groups.cs.umass.edu/shlomo/"
   affiliation: "UMass Amherst"
+  role: "Co-Chair"
   photo: "img/organizers/shlomo.jpg"
 - name: "Nitay Alon"
   affiliation: "MIT"
